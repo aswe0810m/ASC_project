@@ -11,6 +11,7 @@
 | [CVE-2019-7317](CVE-2019-7317.md) | CWE-416 | UAF | libpng | 오동규 |
 | [CVE-2020-13790](CVE-2020-13790.md) | CWE-125 | OOB Read | libjpeg-turbo | Hwajin |
 | [CVE-2020-17541](CVE-2020-17541.md) | CWE-787 | OOB Write | libjpeg-turbo | 오동규 |
+| [CVE-2021-20205](CVE-2021-20205.md) | CWE-369 | Divide By Zero | libjpeg-turbo | 오동규 |
 | [CVE-2021-46822](CVE-2021-46822.md) | - | Heap Buffer Overflow | libjpeg-turbo | 이지원  |
 | [CVE-2022-0561](CVE-2022-0561.md) | CWE-476 | NULL Pointer Dereference | libtiff | 오동규 |
 | [CVE-2022-34526](CVE-2022-34526.md) | CWE-787 | OOB Write | libtiff | 오동규 |
