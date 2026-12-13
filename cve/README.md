@@ -7,6 +7,7 @@
 <!-- CVE_TABLE_START -->
 | CVE | CWE | 취약점 | 대상 | 분석자 |
 |-----|-----|--------|------|--------|
+| [CVE-2018-13785](CVE-2018-13785.md) | CWE-369 | Integer Overflow / Divide By Zero | libpng | 이지원  |
 | [CVE-2018-19664](CVE-2018-19664.md) | CWE-125 | OOB Read | libjpeg-turbo | 안민기 |
 | [CVE-2019-7317](CVE-2019-7317.md) | CWE-416 | UAF | libpng | 오동규 |
 | [CVE-2020-13790](CVE-2020-13790.md) | CWE-125 | OOB Read | libjpeg-turbo | Hwajin |
