@@ -74,7 +74,7 @@ python3 db/tools/nvd_candidates.py show nvd/ CVE-2019-17546
 ## 지금 상태와 한계
 
 - 기록은 342건이다 (libtiff 263, libpng 59, libjpeg-turbo 20). 사람이 검토한 기록은 아직 없다.
-  - 31건 (`source: human-doc`): 23건은 main의 `cve/` 문서와 `references/function-reference.md` 를, 8건은 아직 병합 전인 PR(#34, #35, #38~#43)의 분석 문서를 읽고 AI가 옮겼다.
+  - 31건 (`source: human-doc`): 29건은 main의 `cve/` 문서와 `references/function-reference.md` 를, 2건은 아직 병합 전인 PR(#34, #35)의 분석 문서를 읽고 AI가 옮겼다.
   - 62건 (`source: nvd-diff`): NVD 설명과 패치 커밋만 보고 AI가 썼다. 모르는 필드는 비워 두었다.
   - 249건 (`source: nvd-only`): NVD 설명(과 있으면 수정 커밋 제목)만 보고 AI가 썼다. 근거 수준은 모두 `unverified` 다.
 - 구성 요소별로는 핵심 코드 217건, 도구 117건, 보조 포맷 8건이다. 도구 기록은 대부분 libtiff 것이라, 라이브러리끼리 비교할 때는 핵심 코드 기록만 보는 편이 맞다.
