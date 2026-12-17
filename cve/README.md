@@ -30,6 +30,8 @@
 | [CVE-2025-65018](CVE-2025-65018.md) | CWE-122 | Heap Buffer Overflow | libpng | 오동규 |
 | [CVE-2025-9900](CVE-2025-9900.md) | CWE-123 | OOB Write | libtiff | 이화진 |
 | [CVE-2026-25646](CVE-2026-25646.md) | CWE-126 | OOB Read | libpng | 오동규 |
+| [CVE-2026-33416](CVE-2026-33416.md) | CWE-416 | Use After Free | libpng | 오동규 |
+| [CVE-2026-46675](CVE-2026-46675.md) | CWE-416 | Use After Free | libpng | 오동규 |
 
 <!-- CVE_TABLE_END -->
 
