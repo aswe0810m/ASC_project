@@ -1,0 +1,135 @@
+# DB 분류 기준. 기록(records/*.yml)의 값은 여기 정의된 키만 쓴다.
+# 새 값이 필요하면 여기에 먼저 추가한 뒤 기록에 쓴다 (tools/build.py가 검사한다).
+
+libraries: [libpng, libjpeg-turbo, libtiff]
+
+# 취약 코드가 어디에 속하는가
+components:
+  core: 라이브러리 핵심 코드
+  aux-format: 라이브러리에 딸린 보조 포맷 입출력 (rdppm, rdbmp, rdgif, wrbmp 등)
+  tool: 명령줄 도구 자체의 로직 (tiffcrop 등)
+
+# 기능: 세 라이브러리에 공통으로 있는 처리 단계.
+# 1~8번은 references/function-reference.md 의 절을 따른다.
+# pixel-transform, metadata-api, lifecycle-error, tool-logic 은 기록을 넣다가 필요해서 추가했다.
+functions:
+  header-parse:
+    name: 헤더·메타데이터 읽기
+    ref: "function-reference §1"
+    libpng: "png_read_info, png_handle_*"
+    libjpeg-turbo: "jpeg_read_header, read_markers"
+    libtiff: "TIFFOpen, TIFFReadDirectory"
+  metadata-api:
+    name: 메타데이터 조회·설정 API
+    ref: "library-analysis/README '정보 접근'"
+    libpng: "png_get_*, png_set_*"
+    libjpeg-turbo: "구조체 필드 직접 접근, jpeg_save_markers"
+    libtiff: "TIFFGetField, TIFFSetField"
+  output-geometry:
+    name: 출력 크기·버퍼 크기 계산
+    ref: "function-reference §2"
+    libpng: "png_read_update_info, png_get_rowbytes"
+    libjpeg-turbo: "jpeg_calc_output_dimensions, alloc_sarray"
+    libtiff: "TIFFScanlineSize, TIFFStripSize, TIFFTileSize"
+  row-decode:
+    name: 행 단위 디코딩 (압축 해제)
+    ref: "function-reference §3"
+    libpng: "png_read_row, png_read_IDAT_data, png_read_filter_row"
+    libjpeg-turbo: "jpeg_read_scanlines, decode_mcu, inverse_DCT"
+    libtiff: "TIFFReadScanline, tif_setupdecode, tif_decoderow"
+  pixel-transform:
+    name: 픽셀 변환 (색 변환·업샘플·양자화·깊이 변환)
+    ref: "function-reference §3 안의 변환 단계를 따로 뗌"
+    libpng: "png_do_read_transformations, png_set_quantize"
+    libjpeg-turbo: "upsample, color_convert, jquant1/jquant2"
+    libtiff: "tif_getimage.c 의 put* 루틴"
+  full-image:
+    name: 전체 이미지 읽기
+    ref: "function-reference §4"
+    libpng: "png_read_image, png_image_finish_read"
+    libjpeg-turbo: "tj3Decompress8"
+    libtiff: "TIFFReadRGBAImage, gt*"
+  region-edge:
+    name: 부분 영역·가장자리 처리
+    ref: "function-reference §5"
+    libpng: "png_do_read_interlace, png_combine_row (Adam7)"
+    libjpeg-turbo: "jpeg_crop_scanline, jpeg_skip_scanlines"
+    libtiff: "TIFFReadRGBATileExt, TIFFReadRGBAStripExt"
+  progressive:
+    name: 점진 처리
+    ref: "function-reference §6"
+    libpng: "png_process_data"
+    libjpeg-turbo: "jpeg_consume_input, buffered image, block smoothing"
+    libtiff: "직접 대응 없음"
+  encode:
+    name: 인코딩
+    ref: "function-reference §7"
+    libpng: "png_write_row"
+    libjpeg-turbo: "jpeg_write_scanlines, encode_mcu_huff"
+    libtiff: "TIFFWriteScanline"
+  lifecycle-error:
+    name: 객체 수명·에러 처리
+    ref: "노션 '내 생각'의 Memory management, Error handling"
+    libpng: "png_safe_execute, png_image_free, png_destroy_*"
+    libjpeg-turbo: "error_exit, jpeg_destroy"
+    libtiff: "TIFFCleanup, TIFFError"
+  tool-logic:
+    name: 도구 자체 로직 (라이브러리 대응 없음)
+    ref: "-"
+  unknown:
+    name: 미분류 (NVD 설명만으로는 기능을 알 수 없음)
+    ref: "-"
+
+# 근본 원인 패턴: 라이브러리 이름 없이 읽어도 뜻이 통하게 쓴다.
+root_causes:
+  lut-range-mismatch: 조회 테이블(팔레트 포함)의 크기와 인덱스로 쓰는 값의 범위가 맞지 않음
+  mul-overflow: 크기·오프셋 곱셈을 좁은 정수 폭으로 계산해 값이 돌아감
+  sub-underflow: 부호 없는 뺄셈이 0 아래로 내려가 큰 값이 됨 (가장자리·남은 길이 계산)
+  dimension-unchecked: 헤더의 치수 값(0, 과대)을 유효 범위 검증 없이 계산에 사용
+  alloc-no-cap: 입력 값으로 계산한 할당 크기에 상한이 없음
+  format-buffer-mismatch: 픽셀 형식·변환 상태와 버퍼 크기에 대한 가정이 서로 다름
+  unguarded-combination: 기능·빌드 조합이 기존 코드의 가정을 깨는데 그 조합을 막는 검사가 없음
+  stale-state: 자원을 놓거나 다시 할당한 뒤 남은 상태(포인터·크기)를 갱신하지 않음
+  dangling-alias: 한 버퍼를 둘 이상이 가리키는데 한쪽에서 해제한 뒤 다른 쪽 포인터가 남음
+  worst-case-underestimate: 출력의 최악 크기를 작게 잡음
+  empty-array-null: 빈 배열(개수 0)이 NULL로 오는 경우를 확인하지 않음
+  error-path-lifetime: 에러 처리 경로에서 이미 해제한 객체를 사용
+  index-semantics-mismatch: 같은 정수를 두 가지 의미(위치/식별자)로 써서 루프가 진행하지 못함
+  stride-size-confusion: 행 사이 이동 거리(stride)를 데이터 크기로 씀
+  narrowing-cast: 좁은 타입으로 캐스팅해 부호나 상위 비트가 잘림 (mul-overflow 와 같은 정수 폭 계열)
+  parser-desync: 본문을 소비하지 않고 파서 상태만 넘겨 이후 바이트가 다르게 해석됨
+  related-fields-inconsistent: 서로 맞아야 하는 두 헤더 필드(개수·채널 수 등)의 관계를 검증하지 않음
+  length-unchecked: 입력이 정하는 길이·개수를 버퍼 용량과 비교하지 않고 복사
+  uninit-use: 일부만 채운 메모리를 초기화하지 않은 채 사용
+  chunk-tail-overrun: 고정 크기 묶음으로 도는 루프가 마지막 남은 부분을 확인하지 않음
+  return-unchecked: 실패할 수 있는 호출의 반환값을 확인하지 않고 사용
+  error-path-leak: 에러 경로에서 자원 해제를 빠뜨림
+  other: 위 어디에도 안 맞음 (비슷한 것이 2건 모이면 새 패턴으로 올린다)
+  unknown: 미분류 (NVD 설명만으로는 원인을 알 수 없음. 패치나 분석 문서를 본 뒤 채운다)
+
+# 결과: sanitizer 등에서 실제로 관찰되는 것
+effects:
+  oob-read: 범위 밖 읽기
+  oob-write: 범위 밖 쓰기
+  uaf: 해제 후 사용
+  null-deref: NULL 역참조
+  div-zero: 0으로 나누기
+  oom: 과도한 할당·메모리 고갈
+  hang: 무한 루프·timeout
+  leak: 메모리 누수
+  uninit-read: 초기화되지 않은 메모리 읽기
+  other: 기타 (assertion 실패 등)
+
+# 근거 수준: 이 기록을 얼마나 믿을 수 있는가
+evidence:
+  reproduced: 취약 버전에서 직접 재현함
+  partial: 일부만 재현하거나 계산으로 확인함
+  public-poc: 공개 PoC·보고서에 근거함 (직접 재현 안 함)
+  analysis-only: 패치와 코드 분석에만 근거함
+  unverified: NVD 설명(과 있으면 수정 커밋의 제목)에만 근거함. 패치 diff와 코드를 읽지 않음
+
+# 기록의 출처
+sources:
+  human-doc: 사람이 쓴 분석 문서를 읽고 옮김
+  nvd-diff: NVD와 패치 diff만 보고 AI가 작성
+  nvd-only: NVD 설명만 보고 AI가 작성 (diff를 읽지 않음). 분석 문서가 생기면 분류를 다시 확인한다
