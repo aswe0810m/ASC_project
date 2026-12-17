@@ -24,12 +24,15 @@
 <!-- CVE_TABLE_START -->
 | CVE | CWE | 취약점 | 대상 | 분석자 |
 |-----|-----|--------|------|--------|
+| [CVE-2015-8126](cve/CVE-2015-8126.md) | CWE-120 | OOB Write | libpng | Sn0wyDay |
+| [CVE-2018-1152](cve/CVE-2018-1152.md) | CWE-369 | Divide by Zero | libjpeg-turbo | Sn0wyDay |
 | [CVE-2018-13785](cve/CVE-2018-13785.md) | CWE-369 | Integer Overflow / Divide By Zero | libpng | 이지원  |
 | [CVE-2018-19664](cve/CVE-2018-19664.md) | CWE-125 | OOB Read | libjpeg-turbo | 안민기 |
 | [CVE-2019-7317](cve/CVE-2019-7317.md) | CWE-416 | UAF | libpng | 오동규 |
 | [CVE-2020-13790](cve/CVE-2020-13790.md) | CWE-125 | OOB Read | libjpeg-turbo | Hwajin |
 | [CVE-2020-17541](cve/CVE-2020-17541.md) | CWE-787 | OOB Write | libjpeg-turbo | 오동규 |
 | [CVE-2021-20205](cve/CVE-2021-20205.md) | CWE-369 | Divide By Zero | libjpeg-turbo | 오동규 |
+| [CVE-2021-29390](cve/CVE-2021-29390.md) | CWE-787 | OOB Read | libjpeg-turbo | Sn0wyDay |
 | [CVE-2021-46822](cve/CVE-2021-46822.md) | - | Heap Buffer Overflow | libjpeg-turbo | 이지원  |
 | [CVE-2022-0561](cve/CVE-2022-0561.md) | CWE-476 | NULL Pointer Dereference | libtiff | 오동규 |
 | [CVE-2022-34526](cve/CVE-2022-34526.md) | CWE-787 | OOB Write | libtiff | 오동규 |
