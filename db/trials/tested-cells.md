@@ -22,7 +22,7 @@
 | 4 | 빈칸 채우기 | libpng × pixel-transform·progressive × `unguarded-combination` (읽기 변환 조합·순서, 점진 읽기) | `1de8239f` (2026-11-27) | 퍼징 | 1시간, 약 1,185만 회 | 크래시 0건 |
 | 5 | 빈칸 채우기 | libpng × encode × `unguarded-combination` (쓰기 변환 조합·순서, `png_write_png`, 단순화 쓰기 API) | `1de8239f` | 퍼징 | 5시간, 약 4억 350만 회 | 크래시 0건 |
 | 6 | 빈칸 채우기 | libjpeg-turbo × encode × `unguarded-combination` (libjpeg API 압축 파라미터 조합·순서, 객체 재사용) | `1c00544b` (2026-12-15) | 퍼징 | 3시간씩 두 빌드, 약 7,630만 회 | 후보 있음 |
-| 7 | 밀집 칸 | libtiff × row-decode × `stale-state` (같은 핸들에서 스트립·타일 다시 읽기, 순서 바꾸기, 읽기 방식 섞기, 디렉터리 오가기) | `4cd13d56` (2026-12-15) | 퍼징 | 약 3시간, 약 1,300만 회 | 크래시 0건 (정리 중) |
+| 7 | 밀집 칸 | libtiff × row-decode × `stale-state` (같은 핸들에서 스트립·타일 다시 읽기, 순서 바꾸기, 읽기 방식 섞기, 디렉터리 오가기) | `4cd13d56` (2026-12-15) | 퍼징 | 약 3시간, 약 1,324만 회 | 크래시 0건 |
 
 "후보 있음"의 상세(위치, 재현 조건)는 upstream에 보고하기 전이라 이 저장소에 적지 않는다. 필요하면 팀장(오동규)에게 묻는다.
 
